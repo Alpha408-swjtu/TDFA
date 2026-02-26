@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package traffic;
+
+option go_package = "TDFA/traffic_handle;traffic_handle"; 
+
+// 请求消息
+message ScaleRequest {
+  string appName = 1;
+  int32 targetReplicas = 2;
+  string action = 3;
+}
+
+// 响应消息
+message Ack {
+  string msg = 1;
+}
+
+// gRPC 服务
+service TrafficService {
+  rpc HandleRequests(ScaleRequest) returns (Ack);
+}
+
+//根目录执行 protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative traffic_handle/traffic.proto
+//py目录执行 python -m grpc_tools.protoc -I../traffic_handle --python_out=. --grpc_python_out=. ../traffic_handle/traffic.proto
